@@ -1,69 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SocialToolkit</title>
 <style>
-body{font-family:sans-serif;background:#f3f4f6;margin:0;padding-bottom:60px}
-header{background:#6366f1;color:#fff;padding:15px;text-align:center}
-.tabs{display:flex;background:#fff;box-shadow:0 2px 4px #0001}
-.tab{flex:1;padding:12px;border:0;background:0;font-weight:700;color:#666;cursor:pointer}
-.tab.active{color:#6366f1;border-bottom:3px solid #6366f1}
-.box{max-width:550px;margin:15px auto;padding:0 12px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:#f0f2f5;color:#1c1e21;padding-bottom:70px}
+header{background:linear-gradient(135deg,#4f46e5,#ec4899);color:#fff;padding:18px 15px;text-align:center;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+header h2{font-size:1.35rem;letter-spacing:.5px}header p{font-size:.78rem;opacity:.9;margin-top:3px}
+.tabs{display:flex;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06);position:sticky;top:0;z-index:10}
+.tab{flex:1;padding:13px 5px;border:0;background:0;font-weight:700;font-size:.85rem;color:#65676b;cursor:pointer;border-bottom:3px solid transparent}
+.tab.active{color:#4f46e5;border-bottom:3px solid #4f46e5}
+.box{max-width:580px;margin:15px auto;padding:0 12px}
 .sec{display:none}.sec.active{display:block}
-.card{background:#fff;padding:14px;border-radius:10px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
-input,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin-bottom:8px;box-sizing:border-box}
-.btn{background:#6366f1;color:#fff;border:0;padding:10px;border-radius:8px;width:100%;font-weight:700;cursor:pointer}
-.sm{padding:6px 10px;width:auto;font-size:12px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;gap:8px}
-.ad{position:fixed;bottom:0;width:100%;background:#e5e7eb;text-align:center;padding:8px;font-size:12px;color:#555}
+.card{background:#fff;padding:15px;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px;font-size:.92rem;background:#f9fafb}
+.btn{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0;padding:11px;border-radius:10px;width:100%;font-weight:700;cursor:pointer;font-size:.92rem}
+.sm{padding:6px 12px;width:auto;font-size:.78rem;border-radius:8px;flex-shrink:0}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.chip{background:#e0e7ff;color:#4f46e5;border:0;padding:7px 14px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.active{background:#4f46e5;color:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f2f5;gap:10px;font-size:.9rem}
+.row:last-child{border-bottom:0}
+.p-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#ec4899);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.p-act{display:flex;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #f0f2f5}
+.abtn{background:#f0f2f5;border:0;padding:6px 12px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer}
+.ad{position:fixed;bottom:0;width:100%;background:#fff;text-align:center;padding:8px;font-size:12px;color:#666;border-top:1px solid #ddd}
 </style>
 </head>
 <body>
-<header><b>✨ SocialToolkit</b></header>
+<header><h2>✨ SocialToolkit Pro</h2><p>Live Status Wall • Stylish Fonts • Viral Shayari</p></header>
 <div class="tabs">
-<button class="tab active" onclick="go('w',this)">🌍 Wall</button>
-<button class="tab" onclick="go('f',this)">✍️ Fonts</button>
-<button class="tab" onclick="go('q',this)">🔥 Shayari</button>
+<button class="tab active" onclick="go('w',this)">🌍 Public Wall</button>
+<button class="tab" onclick="go('f',this)">✍️ Stylish Name</button>
+<button class="tab" onclick="go('q',this)">🔥 Shayari & Bios</button>
 </div>
 <div class="box">
 <div id="w" class="sec active">
 <div class="card">
-<input id="nm" placeholder="Apna Naam">
-<textarea id="tx" rows="3" placeholder="Shayari ya status likhen..."></textarea>
-<button class="btn" id="pb" onclick="add()">Post Now 🚀</button>
+<input id="nm" placeholder="Apna Naam likhen (e.g. Annie)">
+<textarea id="tx" rows="3" placeholder="Apni shayari, status ya khayal likhen..."></textarea>
+<button class="btn" id="pb" onclick="add()">Post to Public Wall 🚀</button>
 </div>
-<div id="fd">Loading...</div>
+<div id="fd"><div class="card" style="text-align:center;color:#666">Loading live posts...</div></div>
 </div>
-<div id="f" class="sec"><div class="card"><input id="ni" placeholder="Naam likhen..." oninput="gf()"><div id="fr"></div></div></div>
-<div id="q" class="sec"><div class="card" id="ql"></div></div>
+<div id="f" class="sec">
+<div class="card"><input id="ni" placeholder="Yahan apna naam likhen..." oninput="gf()"><div id="fr"></div></div>
+</div>
+<div id="q" class="sec">
+<div class="cats">
+<button class="chip active" onclick="fc('all',this)">All</button>
+<button class="chip" onclick="fc('shayari',this)">🥀 Shayari</button>
+<button class="chip" onclick="fc('attitude',this)">😎 Attitude</button>
+<button class="chip" onclick="fc('islamic',this)">🕌 Islamic</button>
+<button class="chip" onclick="fc('tags',this)">🔥 Viral Tags</button>
+</div>
+<div class="card" id="ql"></div>
+</div>
 </div>
 <div class="ad">Advertisement Space</div>
 <script>
-const U="https://googleapis.com";
+const U="https://firestore."+"https://googleapis.com";
 function go(i,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(i).classList.add('active');b.classList.add('active');}
-function cp(t){navigator.clipboard.writeText(t);alert("Copied!");}
+function cp(t){navigator.clipboard.writeText(t);alert("Copied! ✅");}
 async function ld(){
+try{
 const r=await fetch(U),d=await r.json(),f=document.getElementById("fd");f.innerHTML="";
-if(!d.documents){f.innerHTML="<div class='card'>Pehli post aap karen!</div>";return;}
-d.documents.reverse().forEach(x=>{
-const v=x.fields,a=v.author.stringValue,t=v.text.stringValue;
-f.innerHTML+=`<div class="card"><b>@${a}</b><p style="margin:8px 0">${t}</p><button class="btn sm" onclick="cp(\`${t}\`)">Copy</button></div>`;
+if(!d.documents){f.innerHTML="<div class='card' style='text-align:center'>Pehli post aap karen! 🎉</div>";return;}
+d.documents.sort((a,b)=>new Date(b.createTime)-new Date(a.createTime)).forEach(x=>{
+const v=x.fields||{},a=v.author?v.author.stringValue:"User",t=v.text?v.text.stringValue:"",l=v.likes?Number(v.likes.integerValue||0):0,id=x.name.split("/").pop();
+f.innerHTML+=`<div class="card"><div class="p-head"><div class="av">${a[0].toUpperCase()}</div><b>@${a}</b></div><p style="white-space:pre-wrap;line-height:1.45">${t}</p><div class="p-act"><button class="abtn" onclick="lk('${id}',${l},this)">❤️ ${l}</button><button class="abtn" onclick="cp(\`${t.replace(/`/g,"'")}\`)">📋 Copy</button></div></div>`;
 });
+}catch(e){document.getElementById("fd").innerHTML="<div class='card'>Check internet & refresh.</div>";}
 }
 async function add(){
-const a=document.getElementById("nm").value||"User",t=document.getElementById("tx").value.trim(),b=document.getElementById("pb");
-if(!t)return alert("Kuch likhen!");b.innerText="Posting...";
-await fetch(U,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{author:{stringValue:a},text:{stringValue:t}}})});
-document.getElementById("tx").value="";b.innerText="Post Now 🚀";ld();
+const a=document.getElementById("nm").value.trim()||"User",t=document.getElementById("tx").value.trim(),b=document.getElementById("pb");
+if(!t)return alert("Pehle kuch likhen!");b.disabled=true;b.innerText="Posting...";
+await fetch(U,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{author:{stringValue:a},text:{stringValue:t},likes:{integerValue:"0"}}})});
+document.getElementById("tx").value="";b.disabled=false;b.innerText="Post to Public Wall 🚀";ld();
 }
+async function lk(id,c,btn){btn.innerText="❤️ "+(c+1);btn.disabled=true;await fetch(U+"/"+id+"?updateMask.fieldPaths=likes",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{likes:{integerValue:String(c+1)}}})});}
 ld();
-const fm=[t=>`★彡[ ${t} ]彡★`,t=>`꧁༒☬ ${t} ☬༒꧂`,t=>`『${t}』`,t=>`♛ ${t} ♛`,t=>`✨ ${t} ✨`,t=>`༺ ${t} ༻`,t=>`么 ${t} 么`];
-function gf(){const v=document.getElementById("ni").value||"Your Name";document.getElementById("fr").innerHTML=fm.map(x=>`<div class="row"><span>${x(v)}</span><button class="btn sm" onclick="cp('${x(v)}')">Copy</button></div>`).join("");}
+const fm=[t=>`★彡[ ${t} ]彡★`,t=>`꧁༒☬ ${t} ☬༒꧂`,t=>`『${t}』`,t=>`♛ ${t.toUpperCase()} ♛`,t=>`✨ ${t} ✨`,t=>`༺ ${t} ༻`,t=>`么 ${t} 么`,t=>`ıllıllı ${t} ıllıllı`,t=>`【${t}】`,t=>`⚡ ${t} ⚡`,t=>`✿ ${t} ✿`,t=>`乡 ${t} 乡`];
+function gf(){const v=document.getElementById("ni").value.trim()||"Your Name";document.getElementById("fr").innerHTML=fm.map(x=>`<div class="row"><span>${x(v)}</span><button class="btn sm" onclick="cp('${x(v)}')">Copy</button></div>`).join("");}
 gf();
-const qs=["Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨","Khamoshi bhi aik zuban hai, bas samajhne wala chahiye. 🖤","Apni pehchan khud banao, bheed ka hissa to har koi banta hai. 👑","Allah par bharosa rakho, wo behtareen faisla karne wala hai. 🤲","Beshaq har mushkil ke baad aasani hai. 🕌","👑 Apni marzi ka malik | 🖤 Simple Living, High Thinking","#fyp #foryou #viral #trending #pakistan #tiktokpakistan","#attitudestatus #poetrylovers #sadstatus #whatsappstatus #shayari"];
-document.getElementById("ql").innerHTML=qs.map(x=>`<div class="row"><span>${x}</span><button class="btn sm" onclick="cp('${x}')">Copy</button></div>`).join("");
+const qs=[
+{c:'shayari',t:'Tera naam likh kar aksar mita deta hoon main, Apni hi tanhai ko phir se saza deta hoon main. 🥀'},
+{c:'shayari',t:'Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨'},
+{c:'shayari',t:'Khamoshi bhi aik zuban hai, bas samajhne wala chahiye. 🖤'},
+{c:'shayari',t:'Jo naseeb mein hoga wo chal kar aayega, jo nahi hoga wo aa kar bhi chala jayega. 🍂'},
+{c:'shayari',t:'Apni pehchan khud banao, bheed ka hissa to har koi banta hai. 👑'},
+{c:'shayari',t:'Akele chalne ka hunar seekh lo, log aksar beech raste mein chhor jate hain. 🚶‍♂️'},
+{c:'attitude',t:'👑 Apni marzi ka malik | 🖤 Simple Living, High Thinking | 🎯 Dream Big'},
+{c:'attitude',t:'✨ Creating my own sunshine | 📸 Capturing moments | 🤍 Gratitude always'},
+{c:'attitude',t:'🦁 Loyal to my goals | 🚀 Self-made mindset | 💯 No fake vibes'},
+{c:'attitude',t:'💎 Limited Edition | 🔥 Born to express, not to impress'},
+{c:'islamic',t:'Allah par bharosa rakho, wo behtareen faisla karne wala hai. 🤲✨'},
+{c:'islamic',t:'Beshaq har mushkil ke baad aasani hai. (Al-Quran) 🕌'},
+{c:'islamic',t:'Jummah Mubarak! Allah aapki har jaiz dua qabool farmaye. 🌙'},
+{c:'islamic',t:'Astaghfirullah kehne se rizq aur sukoon ke darwaze khul jate hain. 📿'},
+{c:'tags',t:'#fyp #foryou #viral #trending #pakistan #tiktokpakistan #foryoupage #explore'},
+{c:'tags',t:'#islamicstatus #jummahmubarak #allah #quran #urdupoetry #islamicvideos'},
+{c:'tags',t:'#attitudestatus #poetrylovers #sadstatus #whatsappstatus #lines #shayari'}
+];
+function fc(cat,b){if(b){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');}document.getElementById("ql").innerHTML=qs.filter(x=>cat==='all'||x.c===cat).map(x=>`<div class="row"><span>${x.t}</span><button class="btn sm" onclick="cp('${x.t}')">Copy</button></div>`).join("");}
+fc('all');
 </script>
 </body>
 </html>
