@@ -16,11 +16,11 @@ header h2{font-size:1.3rem}header p{font-size:.78rem;opacity:.9;margin-top:2px}
 .container{max-width:600px;margin:14px auto;padding:0 12px}
 .section{display:none}.section.active{display:block}
 .card{background:var(--c);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-.cat-title{font-size:.9rem;font-weight:700;color:var(--p);margin:14px 0 8px 2px}
+.cat-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.cat-chip{background:#e0e7ff;color:var(--pd);border:none;padding:6px 12px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.cat-chip.active{background:var(--p);color:#fff}
 input,textarea{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:.92rem;margin-bottom:10px;outline:none}
-input:focus,textarea:focus{border-color:var(--p)}
 .btn{background:var(--p);color:#fff;border:none;padding:10px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;font-size:.92rem}
-.btn:hover{background:var(--pd)}
 .btn-sm{padding:6px 12px;font-size:.78rem;width:auto;border-radius:6px;flex-shrink:0}
 .post-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.85rem}
 .post-author{font-weight:700;color:var(--p)}
@@ -28,7 +28,7 @@ input:focus,textarea:focus{border-color:var(--p)}
 .post-text{font-size:.95rem;line-height:1.45;margin-bottom:10px;white-space:pre-wrap}
 .post-actions{display:flex;gap:8px;border-top:1px solid #f3f4f6;padding-top:8px}
 .action-btn{background:#f3f4f6;border:none;padding:6px 12px;border-radius:6px;font-size:.8rem;cursor:pointer;font-weight:600;color:var(--t)}
-.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f3f4f6;gap:10px;font-size:.92rem;line-height:1.4}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f3f4f6;gap:10px;font-size:.9rem;line-height:1.4}
 .row:last-child{border-bottom:none}
 #toast{visibility:hidden;background:#1f2937;color:#fff;padding:10px 18px;border-radius:8px;position:fixed;bottom:65px;left:50%;transform:translateX(-50%);font-size:.85rem;z-index:99}
 #toast.show{visibility:visible}
@@ -51,49 +51,31 @@ input:focus,textarea:focus{border-color:var(--p)}
 </div>
 <div id="feed"><p style="text-align:center;color:var(--m);margin-top:15px">Loading live posts...</p></div>
 </div>
-
 <div id="fonts" class="section">
 <div class="card">
 <input type="text" id="nIn" placeholder="Yahan apna naam likhen..." oninput="genFonts()">
 <div id="fRes"></div>
 </div>
 </div>
-
 <div id="quotes" class="section">
-<div class="cat-title">🔥 Viral TikTok & Reels Hashtags</div>
-<div class="card">
-<div class="row"><span id="q1">#fyp #foryou #viral #trending #pakistan #tiktokpakistan #foryoupage #explore</span><button class="btn btn-sm" onclick="cp('q1')">Copy</button></div>
-<div class="row"><span id="q2">#islamicstatus #jummahmubarak #allah #quran #urdupoetry #islamicvideos</span><button class="btn btn-sm" onclick="cp('q2')">Copy</button></div>
-<div class="row"><span id="q3">#attitudestatus #poetrylovers #sadstatus #whatsappstatus #lines #shayari</span><button class="btn btn-sm" onclick="cp('q3')">Copy</button></div>
+<div class="cat-bar">
+<button class="cat-chip active" onclick="filterCat('all',this)">All (30+)</button>
+<button class="cat-chip" onclick="filterCat('shayari',this)">🥀 Shayari</button>
+<button class="cat-chip" onclick="filterCat('attitude',this)">😎 Attitude Bio</button>
+<button class="cat-chip" onclick="filterCat('islamic',this)">🕌 Islamic</button>
+<button class="cat-chip" onclick="filterCat('tags',this)">🔥 Viral Tags</button>
 </div>
-
-<div class="cat-title">🥀 Urdu Shayari & Sad Status</div>
-<div class="card">
-<div class="row"><span id="q4">Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨</span><button class="btn btn-sm" onclick="cp('q4')">Copy</button></div>
-<div class="row"><span id="q5">Khamoshi bhi aik zuban hai, bas samajhne wala chahiye. 🖤</span><button class="btn btn-sm" onclick="cp('q5')">Copy</button></div>
-<div class="row"><span id="q6">Jo naseeb mein hoga wo chal kar aayega, jo nahi hoga wo aa kar bhi chala jayega. 🍂</span><button class="btn btn-sm" onclick="cp('q6')">Copy</button></div>
-<div class="row"><span id="q7">Apni pehchan khud banao, bheed ka hissa to har koi banta hai. 👑</span><button class="btn btn-sm" onclick="cp('q7')">Copy</button></div>
-</div>
-
-<div class="cat-title">😎 Attitude & Aesthetic Bios</div>
-<div class="card">
-<div class="row"><span id="q8">👑 Apni marzi ka malik | 🖤 Simple Living, High Thinking | 🎯 Dream Big</span><button class="btn btn-sm" onclick="cp('q8')">Copy</button></div>
-<div class="row"><span id="q9">✨ Creating my own sunshine | 📸 Capturing moments | 🤍 Gratitude always</span><button class="btn btn-sm" onclick="cp('q9')">Copy</button></div>
-<div class="row"><span id="q10">🦁 Loyal to my goals | 🚀 Self-made mindset | 💯 No fake vibes</span><button class="btn btn-sm" onclick="cp('q10')">Copy</button></div>
-<div class="row"><span id="q11">🌙 Silent observer | 📖 Writing my own story | ☕ Chai & Peace</span><button class="btn btn-sm" onclick="cp('q11')">Copy</button></div>
+<div class="card" id="qList"></div>
 </div>
 </div>
-</div>
-
 <div id="toast">Copied!</div>
 <div class="ad-banner">Advertisement Space</div>
-
 <script type="module">
 import{initializeApp}from"https://gstatic.com";
 import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,limit,doc,updateDoc,increment,serverTimestamp}from"https://gstatic.com";
 const app=initializeApp({apiKey:"AIzaSyCouh9c9I8Gvva9HR3soILkIIxRMQ_j82o",authDomain:"https://firebaseapp.com",projectId:"socialtoolkit-556a5",storageBucket:"socialtoolkit-556a5.firebasestorage.app",messagingSenderId:"677908479523",appId:"1:677908479523:web:cab07d88f879fb1fd77b96"});
 const db=getFirestore(app),ref=collection(db,"posts");
-onSnapshot(query(ref,orderBy("createdAt","desc"),limit(40)),s=>{
+onSnapshot(query(ref,orderBy("createdAt","desc"),limit(50)),s=>{
 const f=document.getElementById("feed");f.innerHTML="";
 if(s.empty){f.innerHTML='<div class="card" style="text-align:center;color:#6b7280">Abhi koi post nahi. Pehli post aap karen! 🎉</div>';return;}
 s.forEach(d=>{
@@ -116,22 +98,47 @@ function esc(s){return s.replace(/[&<>'"]/g,g=>({'&':'&amp;','<':'&lt;','>':'&gt
 function tab(i,b){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.getElementById(i).classList.add('active');b.classList.add('active');}
 function toast(m){const t=document.getElementById("toast");t.innerText=m;t.className="show";setTimeout(()=>t.className="",2000);}
 function cp(i){navigator.clipboard.writeText(document.getElementById(i).innerText).then(()=>toast("Copied! ✅"));}
-const fm=[
-t=>`★彡[ ${t} ]彡★`,
-t=>`꧁༒☬ ${t} ☬༒꧂`,
-t=>`『${t}』`,
-t=>`♛ ${t.toUpperCase()} ♛`,
-t=>`✨ ${t} ✨`,
-t=>`•´¯\`•. ${t} .•´¯\`•`,
-t=>`ıllıllı ${t} ıllıllı`,
-t=>`【${t}】`,
-t=>`⚡ ${t} ⚡`,
-t=>`°º¤ø,¸¸,ø¤º°\`°º¤ø,¸ ${t} ¸,ø¤º°\`°º¤ø,¸¸,ø¤º°`,
-t=>tr(t,"𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫","𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ"),
-t=>tr(t,"𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟","𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅")
-];
+const fm=[t=>`★彡[ ${t} ]彡★`,t=>`꧁༒☬ ${t} ☬༒꧂`,t=>`『${t}』`,t=>`♛ ${t.toUpperCase()} ♛`,t=>`✨ ${t} ✨`,t=>`•´¯\`•. ${t} .•´¯\`•`,t=>`ıllıllı ${t} ıllıllı`,t=>`【${t}】`,t=>`⚡ ${t} ⚡`,t=>`༺ ${t} ༻`,t=>`✿ ${t} ✿`,t=>`么 ${t} 么`,t=>`乡 ${t} 乡`,t=>`々${t}々`,t=>tr(t,"𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫","𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ"),t=>tr(t,"𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟","𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅")];
 function tr(s,l,u){const nl="abcdefghijklmnopqrstuvwxyz",nu="ABCDEFGHIJKLMNOPQRSTUVWXYZ",la=Array.from(l),ua=Array.from(u);return Array.from(s).map(c=>nl.indexOf(c)!==-1?la[nl.indexOf(c)]:(nu.indexOf(c)!==-1?ua[nu.indexOf(c)]:c)).join('');}
 function genFonts(){const v=document.getElementById("nIn").value.trim()||"Your Name",c=document.getElementById("fRes");c.innerHTML="";fm.forEach((f,i)=>c.innerHTML+=`<div class="row"><span id="f-${i}">${f(v)}</span><button class="btn btn-sm" onclick="cp('f-${i}')">Copy</button></div>`);}
 genFonts();
-</script>
-</body>
+const items=[
+{c:'shayari',t:'Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨'},
+{c:'shayari',t:'Khamoshi bhi aik zuban hai, bas samajhne wala chahiye. 🖤'},
+{c:'shayari',t:'Jo naseeb mein hoga wo chal kar aayega, jo nahi hoga wo aa kar bhi chala jayega. 🍂'},
+{c:'shayari',t:'Apni pehchan khud banao, bheed ka hissa to har koi banta hai. 👑'},
+{c:'shayari',t:'Kuch log sirf zaroorat ke waqt hi yaad karte hain. 🥀'},
+{c:'shayari',t:'Muskurahat sab se behtareen makeup hai jo har chehre par jachta hai. 😊'},
+{c:'shayari',t:'Dil saaf ho to qismat bhi saath deti hai. 🤍'},
+{c:'shayari',t:'Hum wahan khare hote hain jahan matter bade hote hain. 🔥'},
+{c:'shayari',t:'Akele chalne ka hunar seekh lo, log aksar beech raste mein chhor jate hain. 🚶‍♂️'},
+{c:'shayari',t:'Sabr ka phal meetha hota hai, bas intezar lamba hota hai. ⏳'},
+{c:'attitude',t:'👑 Apni marzi ka malik | 🖤 Simple Living, High Thinking | 🎯 Dream Big'},
+{c:'attitude',t:'✨ Creating my own sunshine | 📸 Capturing moments | 🤍 Gratitude always'},
+{c:'attitude',t:'🦁 Loyal to my goals | 🚀 Self-made mindset | 💯 No fake vibes'},
+{c:'attitude',t:'🌙 Silent observer | 📖 Writing my own story | ☕ Chai & Peace'},
+{c:'attitude',t:'💎 Limited Edition | 🔥 Born to express, not to impress'},
+{c:'attitude',t:'🦋 Be your own kind of beautiful | 🌸 Spreading positivity'},
+{c:'attitude',t:'⚡ Work in silence, let success make the noise | 🏆 Hustle'},
+{c:'attitude',t:'🎧 Music lover | 🌍 Explorer | ✨ Living life on my own terms'},
+{c:'islamic',t:'Allah par bharosa rakho, wo behtareen faisla karne wala hai. 🤲✨'},
+{c:'islamic',t:'Beshaq har mushkil ke baad aasani hai. (Al-Quran) 🕌'},
+{c:'islamic',t:'Namaz sukoon-e-qalb hai, ise kabhi mat chhorna. 🤍'},
+{c:'islamic',t:'Jummah Mubarak! Allah aapki har jaiz dua qabool farmaye. 🌙'},
+{c:'islamic',t:'Sabr aur Shukr do aisi cheezen hain jo insan ko kabhi girne nahi detin. ✨'},
+{c:'islamic',t:'Astaghfirullah kehne se rizq aur sukoon ke darwaze khul jate hain. 📿'},
+{c:'tags',t:'#fyp #foryou #viral #trending #pakistan #tiktokpakistan #foryoupage #explore'},
+{c:'tags',t:'#islamicstatus #jummahmubarak #allah #quran #urdupoetry #islamicvideos #deen'},
+{c:'tags',t:'#attitudestatus #poetrylovers #sadstatus #whatsappstatus #lines #shayari #urdu'},
+{c:'tags',t:'#instagram #reels #instagood #love #fashion #style #photography #viralreels'},
+{c:'tags',t:'#cricket #babarazam #pakistancricket #psl #sports #trendingnow #viralpost'},
+{c:'tags',t:'#motivation #success #mindset #hustle #quotes #life #inspiration #goals'}
+];
+function filterCat(cat,btn){
+if(btn){document.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+const l=document.getElementById("qList");l.innerHTML="";
+items.filter(x=>cat==='all'||x.c===cat).forEach((x,i)=>{
+l.innerHTML+=<div class="row"><span id="it-${i}">${x.t}</span><button class="btn btn-sm" onclick="cp('it-${i}')">Copy</button></div>;
+});
+}
+filterCat('all');
