@@ -43,7 +43,7 @@ input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8p
 <div class="container">
 <div id="wall" class="section active">
 <div class="card">
-<input type="text" id="author" placeholder="Apna Naam likhen (e.g. Ayesha)" maxlength="25">
+<input type="text" id="author" placeholder="Apna Naam likhen (e.g. Annie)" maxlength="25">
 <textarea id="content" rows="3" placeholder="Status ya shayari likhen..." maxlength="300"></textarea>
 <button class="btn" id="pBtn" onclick="postNow()">Post to Public Wall 🚀</button>
 </div>
@@ -69,12 +69,57 @@ input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8p
 <div id="toast">Copied!</div>
 <div class="ad-banner">Advertisement Space</div>
 <script>
+const DB="https://googleapis.com";
 function tab(i,b){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.getElementById(i).classList.add('active');b.classList.add('active');}
-function toast(m){const t=document.getElementById("toast");t.innerText=m;t.className="show";setTimeout(()=>t.className="",2000);}
+function toast(m){const t=document.getElementById("toast");t.innerText=m;t.className="show";setTimeout(()=>t.className="",2200);}
 function cp(i){navigator.clipboard.writeText(document.getElementById(i).innerText).then(()=>toast("Copied! ✅"));}
+function esc(s){return String(s).replace(/[&<>'"]/g,g=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[g]));}
+
+async function loadPosts(){
+try{
+const r=await fetch(DB+"?pageSize=50");
+const d=await r.json();
+const f=document.getElementById("feed");
+if(!d.documents||d.documents.length===0){f.innerHTML='<div class="card" style="text-align:center;color:#6b7280">Abhi koi post nahi. Pehli post aap karen! 🎉</div>';return;}
+const docs=d.documents.sort((a,b)=>new Date(b.createTime)-new Date(a.createTime));
+f.innerHTML="";
+docs.forEach((doc,idx)=>{
+const v=doc.fields||{};
+const a=v.author?v.author.stringValue:"User";
+const t=v.text?v.text.stringValue:"";
+const l=v.likes?Number(v.likes.integerValue||0):0;
+const id=doc.name.split("/").pop();
+f.innerHTML+=`<div class="card"><div class="post-header"><span class="post-author">@${esc(a)}</span></div><div class="post-text" id="p-${idx}">${esc(t)}</div><div class="post-actions"><button class="action-btn" onclick="likePost('${id}',${l},this)">❤️ ${l}</button><button class="action-btn" onclick="cp('p-${idx}')">📋 Copy</button></div></div>`;
+});
+}catch(e){document.getElementById("feed").innerHTML='<div class="card" style="text-align:center;color:red">Network error. Refresh page.</div>';}
+}
+
+async function postNow(){
+const a=document.getElementById("author").value.trim()||"User";
+const t=document.getElementById("content").value.trim();
+const b=document.getElementById("pBtn");
+if(!t)return toast("Pehle kuch likhen!");
+b.disabled=true;b.innerText="Posting...";
+try{
+const res=await fetch(DB,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{author:{stringValue:a},text:{stringValue:t},likes:{integerValue:"0"}}})});
+if(res.ok){document.getElementById("content").value="";toast("Post live ho gayi! 🎉");loadPosts();}
+else{toast("Error: Post nahi ho saki");}
+}catch(e){toast("Internet error!");}
+b.disabled=false;b.innerText="Post to Public Wall 🚀";
+}
+
+async function likePost(id,cur,btn){
+const nl=cur+1;
+btn.innerText="❤️ "+nl;
+btn.disabled=true;
+await fetch(DB+"/"+id+"?updateMask.fieldPaths=likes",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{likes:{integerValue:String(nl)}}})});
+}
+loadPosts();
+
 const fm=[t=>`★彡[ ${t} ]彡★`,t=>`꧁༒☬ ${t} ☬༒꧂`,t=>`『${t}』`,t=>`♛ ${t.toUpperCase()} ♛`,t=>`✨ ${t} ✨`,t=>`•´¯\`•. ${t} .•´¯\`•`,t=>`ıllıllı ${t} ıllıllı`,t=>`【${t}】`,t=>`⚡ ${t} ⚡`,t=>`༺ ${t} ༻`,t=>`✿ ${t} ✿`,t=>`么 ${t} 么`,t=>`乡 ${t} 乡`,t=>`々${t}々`];
 function genFonts(){const v=document.getElementById("nIn").value.trim()||"Your Name",c=document.getElementById("fRes");c.innerHTML="";fm.forEach((f,i)=>c.innerHTML+=`<div class="row"><span id="f-${i}">${f(v)}</span><button class="btn btn-sm" onclick="cp('f-${i}')">Copy</button></div>`);}
 genFonts();
+
 const items=[
 {c:'shayari',t:'Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨'},
 {c:'shayari',t:'Khamoshi bhi aik zuban hai, bas samajhne wala chahiye. 🖤'},
@@ -110,33 +155,6 @@ const items=[
 function filterCat(cat,btn){
 if(btn){document.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
 const l=document.getElementById("qList");l.innerHTML="";
-items.filter(x=>cat==='all'||x.c===cat).forEach((x,i)=>l.innerHTML+=`<div class="row"><span id="it-${i}">${x.t}</span><button class="btn btn-sm" onclick="cp('it-${i}')">Copy</button></div>`);
+items.filter(x=>cat==='all'||x.c===cat).forEach((x,i)=>l.innerHTML+=<div class="row"><span id="it-${i}">${x.t}</span><button class="btn btn-sm" onclick="cp('it-${i}')">Copy</button></div>);
 }
 filterCat('all');
-</script>
-<script type="module">
-import{initializeApp}from"https://gstatic.com";
-import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,limit,doc,updateDoc,increment,serverTimestamp}from"https://gstatic.com";
-const app=initializeApp({apiKey:"AIzaSyCouh9c9I8Gvva9HR3soILkIIxRMQ_j82o",authDomain:"https://firebaseapp.com",projectId:"socialtoolkit-556a5",storageBucket:"socialtoolkit-556a5.firebasestorage.app",messagingSenderId:"677908479523",appId:"1:677908479523:web:cab07d88f879fb1fd77b96"});
-const db=getFirestore(app),ref=collection(db,"posts");
-onSnapshot(query(ref,orderBy("createdAt","desc"),limit(50)),s=>{
-const f=document.getElementById("feed");f.innerHTML="";
-if(s.empty){f.innerHTML='<div class="card" style="text-align:center;color:#6b7280">Abhi koi post nahi. Pehli post aap karen! 🎉</div>';return;}
-s.forEach(d=>{
-const v=d.data(),id=d.id,c=document.createElement("div");c.className="card";
-c.innerHTML=`<div class="post-header"><span class="post-author">@${esc(v.author||'User')}</span></div><div class="post-text" id="p-${id}">${esc(v.text)}</div><div class="post-actions"><button class="action-btn" onclick="lk('${id}')">❤️ ${v.likes||0}</button><button class="action-btn" onclick="cp('p-${id}')">📋 Copy</button></div>`;
-f.appendChild(c);
-});
-});
-window.postNow=async()=>{
-const a=document.getElementById("author").value.trim()||"User",t=document.getElementById("content").value.trim(),b=document.getElementById("pBtn");
-if(!t)return toast("Pehle kuch likhen!");
-b.disabled=true;b.innerText="Posting...";
-  try{await addDoc(ref,{author:a,text:t,likes:0,createdAt:serverTimestamp()});document.getElementById("content").value="";toast("Post live ho gayi! 🎉");}catch(e){toast("Error!");}
-b.disabled=false;b.innerText="Post to Public Wall 🚀";
-};
-window.lk=async id=>await updateDoc(doc(db,"posts",id),{likes:increment(1)});
-function esc(s){return s.replace(/[&<>'"]/g,g=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[g]));}
-</script>
-</body>
-</html>
