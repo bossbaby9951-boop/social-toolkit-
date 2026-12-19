@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialToolkit - Status, Bio & Wall</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 18px 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { font-size: 1.4rem; letter-spacing: 0.5px; }
+        header p { font-size: 0.8rem; opacity: 0.9; margin-top: 3px; }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            background: var(--card);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 68px;
+            z-index: 99;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px 5px;
+            border: none;
+            background: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        /* Container */
+        .container { max-width: 600px; margin: 15px auto; padding: 0 12px; }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Cards & Inputs */
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        input:focus, textarea:focus { border-color: var(--primary); }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            width: auto;
+            border-radius: 6px;
+        }
+
+        /* Social Wall Posts */
+        .post-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .post-author { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+        .post-time { font-size: 0.75rem; color: var(--muted); }
+        .post-text { font-size: 0.95rem; line-height: 1.5; margin-bottom: 12px; white-space: pre-wrap; }
+        .post-actions { display: flex; gap: 10px; border-top: 1px solid #f3f4f6; padding-top: 8px; }
+        .action-btn {
+            background: #f3f4f6;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: var(--text);
+            font-weight: 600;
+        }
+        .action-btn:active { background: #e5e7eb; }
+
+        /* Stylish Fonts Output */
+        .font-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .font-item:last-child { border-bottom: none; }
+        .font-preview { font-size: 1.05rem; word-break: break-all; padding-right: 10px; }
+
+        /* Poetry & Hashtags */
+        .quote-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .quote-text { font-size: 0.92rem; line-height: 1.4; }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 200px;
+            background-color: #1f2937;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 10px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 70px;
+            transform: translateX(-50%);
+            font-size: 0.85rem;
+        }
+        #toast.show { visibility: visible; animation: fadein 0.3s, fadeout 0.3s 2s; }
+        @keyframes fadein { from {bottom: 50px; opacity: 0;} to {bottom: 70px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 70px; opacity: 1;} to {bottom: 50px; opacity: 0;} }
+
+        /* Ad Banner Placeholder */
+        .ad-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #e5e7eb;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.75rem;
+            color: #6b7280;
+            border-top: 1px solid #d1d5db;
+            z-index: 98;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>✨ SocialToolkit</h1>
+    <p>Live Status Wall, Stylish Bios & Trending Hashtags</p>
+</header>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('wall', this)">🌍 Public Wall</button>
+    <button class="tab-btn" onclick="switchTab('fonts', this)">✍️ Stylish Name</button>
+    <button class="tab-btn" onclick="switchTab('quotes', this)">🔥 Bio & Tags</button>
+</div>
+
+<div class="container">
+    <!-- TAB 1: LIVE PUBLIC WALL -->
+    <div id="wall" class="section active">
+        <div class="card">
+            <h3 style="margin-bottom: 10px; font-size: 1rem;">Share Status / Shayari</h3>
+            <input type="text" id="authorName" placeholder="Apna Naam likhen (e.g. Ali, Ayesha)" maxlength="25">
+            <textarea id="postContent" rows="3" placeholder="Apna status, shayari ya khayal likhen..." maxlength="300"></textarea>
+            <button class="btn" id="postBtn" onclick="createPost()">Post to Public Wall 🚀</button>
+        </div>
+
+        <div id="feedContainer">
+            <p style="text-align: center; color: var(--muted); margin-top: 20px;">Loading live posts...</p>
+        </div>
+    </div>
+
+    <!-- TAB 2: STYLISH FONTS & BIO MAKER -->
+    <div id="fonts" class="section">
+        <div class="card">
+            <h3 style="margin-bottom: 8px; font-size: 1rem;">Stylish Name & Bio Generator</h3>
+            <input type="text" id="nameInput" placeholder="Yahan apna naam likhen..." oninput="generateFonts()">
+            <div id="fontResults"></div>
+        </div>
+    </div>
+
+    <!-- TAB 3: READY-MADE BIOS, POETRY & HASHTAGS -->
+    <div id="quotes" class="section">
+        <div class="card">
+            <h3 style="margin-bottom: 10px; font-size: 1rem;">🔥 Viral TikTok & Reels Hashtags</h3>
+            <div class="quote-box">
+                <p class="quote-text" id="tag1">#fyp #foryou #viral #trending #pakistan #tiktokpakistan #foryoupage #explore</p>
+                <button class="btn btn-sm" onclick="copyText('tag1')">Copy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 10px; font-size: 1rem;">😎 Attitude Instagram Bio</h3>
+            <div class="quote-box">
+                <p class="quote-text" id="bio1">👑 Apni marzi ka malik | 🖤 Simple Living, High Thinking | 🎯 Dream Big, Work Hard</p>
+                <button class="btn btn-sm" onclick="copyText('bio1')">Copy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 10px; font-size: 1rem;">🥀 Urdu Shayari Status</h3>
+            <div class="quote-box">
+                <p class="quote-text" id="shayari1">Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨</p>
+                <button class="btn btn-sm" onclick="copyText('shayari1')">Copy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 10px; font-size: 1rem;">💫 Aesthetic Bio</h3>
+            <div class="quote-box">
+                <p class="quote-text" id="bio2">✨ Creating my own sunshine | 📸 Capturing moments | 🤍 Gratitude always</p>
+                <button class="btn btn-sm" onclick="copyText('bio2')">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast">Copied to clipboard!</div>
+
+<!-- ADSTERRA / MONETAG AD SPACE -->
+<div class="ad-banner" id="ad-space">
+    Advertisement Space (Yahan aapke ads chalenge)
+</div>
+
+<!-- FIREBASE LIVE DATABASE SCRIPT -->
+<script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, doc, updateDoc, increment, serverTimestamp } from "https://gstatic.com";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCouh9c9I8Gvva9HR3soILkIIxRMQ_j82o",
+        authDomain: "https://firebaseapp.com",
+        projectId: "socialtoolkit-556a5",
+        storageBucket: "socialtoolkit-556a5.firebasestorage.app",
+        messagingSenderId: "677908479523",
+        appId: "1:677908479523:web:cab07d88f879fb1fd77b96"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+const postsRef = collection(db, "posts");
+// Load Live Posts
+const q = query(postsRef, orderBy("createdAt", "desc"), limit(30));
+onSnapshot(q, (snapshot) => {
+const feed = document.getElementById("feedContainer");
+feed.innerHTML = "";
+if (snapshot.empty) {
+feed.innerHTML = 'Abhi tak koi post nahi hai. Pehli post aap karen! 🎉';
+return;
+}
+snapshot.forEach((docSnap) => {
+const data = docSnap.data();
+const id = docSnap.id;
+const timeStr = data.createdAt ? new Date(data.createdAt.toDate()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'Just now';
+const postCard = document.createElement("div");
+postCard.className = "card";
+postCard.innerHTML = <div class="post-header"> <span class="post-author">@${escapeHTML(data.author || 'Anonymous')}</span> <span class="post-time">${timeStr}</span> </div> <div class="post-text" id="post-${id}">${escapeHTML(data.text)}</div> <div class="post-actions"> <button class="action-btn" onclick="likePost('${id}')">❤️ Like (${data.likes || 0})</button> <button class="action-btn" onclick="copyText('post-${id}')">📋 Copy</button> </div>;
+feed.appendChild(postCard);
+});
+}, (error) => {
+document.getElementById("feedContainer").innerHTML = 'Database connection error. Check Firestore rules.';
+});
+// Create Post Function
+window.createPost = async function() {
+const author = document.getElementById("authorName").value.trim() || "User";
+const text = document.getElementById("postContent").value.trim();
+const btn = document.getElementById("postBtn");
+if (!text) {
+showToast("Pehle kuch likhen!");
+return;
+}
+btn.disabled = true;
+btn.innerText = "Posting...";
+try {
+await addDoc(postsRef, {
+author: author,
+text: text,
+likes: 0,
+createdAt: serverTimestamp()
+});
+document.getElementById("postContent").value = "";
+showToast("Post live ho gayi! 🎉");
+} catch (e) {
+showToast("Error: Post nahi ho saki.");
+}
+btn.disabled = false;
+btn.innerText = "Post to Public Wall 🚀";
+};
+// Like Post Function
+window.likePost = async function(id) {
+const postDoc = doc(db, "posts", id);
+await updateDoc(postDoc, {
+likes: increment(1)
+});
+};
+function escapeHTML(str) {
+return str.replace(/[&<>'"]/g, tag => ({
+'&': '&', '<': '<', '>': '>', "'": ''', '"': '"'
+}[tag]));
+}
+function switchTab(tabId, btn) {
+document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+document.getElementById(tabId).classList.add('active');
+btn.classList.add('active');
+}
+function showToast(msg) {
+const toast = document.getElementById("toast");
+toast.innerText = msg;
+toast.className = "show";
+setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 2300);
+}
+function copyText(elementId) {
+const text = document.getElementById(elementId).innerText;
+navigator.clipboard.writeText(text).then(() => {
+showToast("Copied! Ab kahin bhi paste karen ✅");
+});
+}
+// Stylish Font Converter
+const fontMaps = [
+text => ★彡[ ${text} ]彡★,
+text => ꧁༒☬ ${text} ☬༒꧂,
+text => 『${text}』,
+text => •´¯\•. ${text} .•´¯`•, text => ♛ ${text.toUpperCase()} ♛, text => ✨ ${text} ✨`,
+text => transformChars(text, "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫", "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ"),
+text => transformChars(text, "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟", "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅"),
+text => transformChars(text, "𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏", "𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵")
+];
+function transformChars(str, lowerMap, upperMap) {
+const normalLower = "abcdefghijklmnopqrstuvwxyz";
+const normalUpper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const lArr = Array.from(lowerMap);
+const uArr = Array.from(upperMap);
+return Array.from(str).map(ch => {
+let idx = normalLower.indexOf(ch);
+if (idx !== -1) return lArr[idx];
+idx = normalUpper.indexOf(ch);
+if (idx !== -1) return uArr[idx];
+return ch;
+}).join('');
+}
+function generateFonts() {
+const val = document.getElementById("nameInput").value.trim() || "Your Name";
+const container = document.getElementById("fontResults");
+container.innerHTML = "";
+fontMaps.forEach((fn, index) => {
+const styled = fn(val);
+const div = document.createElement("div");
+div.className = "font-item";
+div.innerHTML = <span class="font-preview" id="f-${index}">${styled}</span> <button class="btn btn-sm" onclick="copyText('f-${index}')">Copy</button>;
+container.appendChild(div);
+});
+}
+// Initialize default fonts on load
+generateFonts();
