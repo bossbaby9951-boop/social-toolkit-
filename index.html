@@ -134,6 +134,7 @@ if(!t)return toast("Pehle kuch likhen!");
 b.disabled=true;b.innerText="Posting...";
   try{await addDoc(ref,{author:a,text:t,likes:0,createdAt:serverTimestamp()});document.getElementById("content").value="";toast("Post live ho gayi! 🎉");}catch(e){toast("Error!");}
 b.disabled=false;b.innerText="Post to Public Wall 🚀";
+};
 window.lk=async id=>await updateDoc(doc(db,"posts",id),{likes:increment(1)});
 function esc(s){return s.replace(/[&<>'"]/g,g=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[g]));}
 </script>
