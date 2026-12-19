@@ -1,160 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SocialToolkit</title>
 <style>
-:root{--p:#6366f1;--pd:#4f46e5;--bg:#f3f4f6;--c:#fff;--t:#1f2937;--m:#6b7280}
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{background:var(--bg);color:var(--t);padding-bottom:75px}
-header{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
-.tabs{display:flex;background:var(--c);box-shadow:0 2px 4px rgba(0,0,0,.05);position:sticky;top:52px;z-index:9}
-.tab-btn{flex:1;padding:12px 4px;border:none;background:none;font-weight:700;font-size:.82rem;color:var(--m);cursor:pointer;border-bottom:3px solid transparent}
-.tab-btn.active{color:var(--p);border-bottom:3px solid var(--p)}
-.container{max-width:600px;margin:14px auto;padding:0 12px}
-.section{display:none}.section.active{display:block}
-.card{background:var(--c);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
-.cat-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.cat-chip{background:#e0e7ff;color:var(--pd);border:none;padding:6px 12px;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
-.cat-chip.active{background:var(--p);color:#fff}
-input,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:.92rem;margin-bottom:10px}
-.btn{background:var(--p);color:#fff;border:none;padding:10px;border-radius:8px;font-weight:700;cursor:pointer;width:100%}
-.btn-sm{padding:6px 12px;font-size:.78rem;width:auto;border-radius:6px;flex-shrink:0}
-.post-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:.85rem}
-.post-author{font-weight:700;color:var(--p)}
-.post-text{font-size:.95rem;line-height:1.4;margin-bottom:10px;white-space:pre-wrap}
-.post-actions{display:flex;gap:8px;border-top:1px solid #f3f4f6;padding-top:8px}
-.action-btn{background:#f3f4f6;border:none;padding:6px 12px;border-radius:6px;font-size:.8rem;cursor:pointer;font-weight:600}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f3f4f6;gap:10px;font-size:.9rem}
-.row:last-child{border-bottom:none}
-#toast{visibility:hidden;background:#1f2937;color:#fff;padding:10px 18px;border-radius:8px;position:fixed;bottom:65px;left:50%;transform:translateX(-50%);font-size:.85rem;z-index:99}
-#toast.show{visibility:visible}
-.ad-banner{position:fixed;bottom:0;left:0;width:100%;background:#e5e7eb;text-align:center;padding:8px;font-size:.75rem;color:var(--m);border-top:1px solid #d1d5db}
+body{font-family:sans-serif;background:#f3f4f6;margin:0;padding-bottom:60px}
+header{background:#6366f1;color:#fff;padding:15px;text-align:center}
+.tabs{display:flex;background:#fff;box-shadow:0 2px 4px #0001}
+.tab{flex:1;padding:12px;border:0;background:0;font-weight:700;color:#666;cursor:pointer}
+.tab.active{color:#6366f1;border-bottom:3px solid #6366f1}
+.box{max-width:550px;margin:15px auto;padding:0 12px}
+.sec{display:none}.sec.active{display:block}
+.card{background:#fff;padding:14px;border-radius:10px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
+input,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin-bottom:8px;box-sizing:border-box}
+.btn{background:#6366f1;color:#fff;border:0;padding:10px;border-radius:8px;width:100%;font-weight:700;cursor:pointer}
+.sm{padding:6px 10px;width:auto;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee;gap:8px}
+.ad{position:fixed;bottom:0;width:100%;background:#e5e7eb;text-align:center;padding:8px;font-size:12px;color:#555}
 </style>
 </head>
 <body>
-<header><h3>✨ SocialToolkit</h3></header>
+<header><b>✨ SocialToolkit</b></header>
 <div class="tabs">
-<button class="tab-btn active" onclick="tab('wall',this)">🌍 Public Wall</button>
-<button class="tab-btn" onclick="tab('fonts',this)">✍️ Stylish Name</button>
-<button class="tab-btn" onclick="tab('quotes',this)">🔥 Shayari & Tags</button>
+<button class="tab active" onclick="go('w',this)">🌍 Wall</button>
+<button class="tab" onclick="go('f',this)">✍️ Fonts</button>
+<button class="tab" onclick="go('q',this)">🔥 Shayari</button>
 </div>
-<div class="container">
-<div id="wall" class="section active">
+<div class="box">
+<div id="w" class="sec active">
 <div class="card">
-<input type="text" id="author" placeholder="Apna Naam likhen (e.g. Annie)" maxlength="25">
-<textarea id="content" rows="3" placeholder="Status ya shayari likhen..." maxlength="300"></textarea>
-<button class="btn" id="pBtn" onclick="postNow()">Post to Public Wall 🚀</button>
+<input id="nm" placeholder="Apna Naam">
+<textarea id="tx" rows="3" placeholder="Shayari ya status likhen..."></textarea>
+<button class="btn" id="pb" onclick="add()">Post Now 🚀</button>
 </div>
-<div id="feed"><p style="text-align:center;color:var(--m)">Loading live posts...</p></div>
+<div id="fd">Loading...</div>
 </div>
-<div id="fonts" class="section">
-<div class="card">
-<input type="text" id="nIn" placeholder="Yahan apna naam likhen..." oninput="genFonts()">
-<div id="fRes"></div>
+<div id="f" class="sec"><div class="card"><input id="ni" placeholder="Naam likhen..." oninput="gf()"><div id="fr"></div></div></div>
+<div id="q" class="sec"><div class="card" id="ql"></div></div>
 </div>
-</div>
-<div id="quotes" class="section">
-<div class="cat-bar">
-<button class="cat-chip active" onclick="filterCat('all',this)">All (30)</button>
-<button class="cat-chip" onclick="filterCat('shayari',this)">🥀 Shayari</button>
-<button class="cat-chip" onclick="filterCat('attitude',this)">😎 Attitude</button>
-<button class="cat-chip" onclick="filterCat('islamic',this)">🕌 Islamic</button>
-<button class="cat-chip" onclick="filterCat('tags',this)">🔥 Tags</button>
-</div>
-<div class="card" id="qList"></div>
-</div>
-</div>
-<div id="toast">Copied!</div>
-<div class="ad-banner">Advertisement Space</div>
+<div class="ad">Advertisement Space</div>
 <script>
-const DB="https://googleapis.com";
-function tab(i,b){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));document.getElementById(i).classList.add('active');b.classList.add('active');}
-function toast(m){const t=document.getElementById("toast");t.innerText=m;t.className="show";setTimeout(()=>t.className="",2200);}
-function cp(i){navigator.clipboard.writeText(document.getElementById(i).innerText).then(()=>toast("Copied! ✅"));}
-function esc(s){return String(s).replace(/[&<>'"]/g,g=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[g]));}
-
-async function loadPosts(){
-try{
-const r=await fetch(DB+"?pageSize=50");
-const d=await r.json();
-const f=document.getElementById("feed");
-if(!d.documents||d.documents.length===0){f.innerHTML='<div class="card" style="text-align:center;color:#6b7280">Abhi koi post nahi. Pehli post aap karen! 🎉</div>';return;}
-const docs=d.documents.sort((a,b)=>new Date(b.createTime)-new Date(a.createTime));
-f.innerHTML="";
-docs.forEach((doc,idx)=>{
-const v=doc.fields||{};
-const a=v.author?v.author.stringValue:"User";
-const t=v.text?v.text.stringValue:"";
-const l=v.likes?Number(v.likes.integerValue||0):0;
-const id=doc.name.split("/").pop();
-f.innerHTML+=`<div class="card"><div class="post-header"><span class="post-author">@${esc(a)}</span></div><div class="post-text" id="p-${idx}">${esc(t)}</div><div class="post-actions"><button class="action-btn" onclick="likePost('${id}',${l},this)">❤️ ${l}</button><button class="action-btn" onclick="cp('p-${idx}')">📋 Copy</button></div></div>`;
+const U="https://googleapis.com";
+function go(i,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(i).classList.add('active');b.classList.add('active');}
+function cp(t){navigator.clipboard.writeText(t);alert("Copied!");}
+async function ld(){
+const r=await fetch(U),d=await r.json(),f=document.getElementById("fd");f.innerHTML="";
+if(!d.documents){f.innerHTML="<div class='card'>Pehli post aap karen!</div>";return;}
+d.documents.reverse().forEach(x=>{
+const v=x.fields,a=v.author.stringValue,t=v.text.stringValue;
+f.innerHTML+=`<div class="card"><b>@${a}</b><p style="margin:8px 0">${t}</p><button class="btn sm" onclick="cp(\`${t}\`)">Copy</button></div>`;
 });
-}catch(e){document.getElementById("feed").innerHTML='<div class="card" style="text-align:center;color:red">Network error. Refresh page.</div>';}
 }
-
-async function postNow(){
-const a=document.getElementById("author").value.trim()||"User";
-const t=document.getElementById("content").value.trim();
-const b=document.getElementById("pBtn");
-if(!t)return toast("Pehle kuch likhen!");
-b.disabled=true;b.innerText="Posting...";
-try{
-const res=await fetch(DB,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{author:{stringValue:a},text:{stringValue:t},likes:{integerValue:"0"}}})});
-if(res.ok){document.getElementById("content").value="";toast("Post live ho gayi! 🎉");loadPosts();}
-else{toast("Error: Post nahi ho saki");}
-}catch(e){toast("Internet error!");}
-b.disabled=false;b.innerText="Post to Public Wall 🚀";
+async function add(){
+const a=document.getElementById("nm").value||"User",t=document.getElementById("tx").value.trim(),b=document.getElementById("pb");
+if(!t)return alert("Kuch likhen!");b.innerText="Posting...";
+await fetch(U,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{author:{stringValue:a},text:{stringValue:t}}})});
+document.getElementById("tx").value="";b.innerText="Post Now 🚀";ld();
 }
-
-async function likePost(id,cur,btn){
-const nl=cur+1;
-btn.innerText="❤️ "+nl;
-btn.disabled=true;
-await fetch(DB+"/"+id+"?updateMask.fieldPaths=likes",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{likes:{integerValue:String(nl)}}})});
-}
-loadPosts();
-
-const fm=[t=>`★彡[ ${t} ]彡★`,t=>`꧁༒☬ ${t} ☬༒꧂`,t=>`『${t}』`,t=>`♛ ${t.toUpperCase()} ♛`,t=>`✨ ${t} ✨`,t=>`•´¯\`•. ${t} .•´¯\`•`,t=>`ıllıllı ${t} ıllıllı`,t=>`【${t}】`,t=>`⚡ ${t} ⚡`,t=>`༺ ${t} ༻`,t=>`✿ ${t} ✿`,t=>`么 ${t} 么`,t=>`乡 ${t} 乡`,t=>`々${t}々`];
-function genFonts(){const v=document.getElementById("nIn").value.trim()||"Your Name",c=document.getElementById("fRes");c.innerHTML="";fm.forEach((f,i)=>c.innerHTML+=`<div class="row"><span id="f-${i}">${f(v)}</span><button class="btn btn-sm" onclick="cp('f-${i}')">Copy</button></div>`);}
-genFonts();
-
-const items=[
-{c:'shayari',t:'Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨'},
-{c:'shayari',t:'Khamoshi bhi aik zuban hai, bas samajhne wala chahiye. 🖤'},
-{c:'shayari',t:'Jo naseeb mein hoga wo chal kar aayega, jo nahi hoga wo aa kar bhi chala jayega. 🍂'},
-{c:'shayari',t:'Apni pehchan khud banao, bheed ka hissa to har koi banta hai. 👑'},
-{c:'shayari',t:'Kuch log sirf zaroorat ke waqt hi yaad karte hain. 🥀'},
-{c:'shayari',t:'Muskurahat sab se behtareen makeup hai jo har chehre par jachta hai. 😊'},
-{c:'shayari',t:'Dil saaf ho to qismat bhi saath deti hai. 🤍'},
-{c:'shayari',t:'Hum wahan khare hote hain jahan matter bade hote hain. 🔥'},
-{c:'shayari',t:'Akele chalne ka hunar seekh lo, log aksar beech raste mein chhor jate hain. 🚶‍♂️'},
-{c:'shayari',t:'Sabr ka phal meetha hota hai, bas intezar lamba hota hai. ⏳'},
-{c:'attitude',t:'👑 Apni marzi ka malik | 🖤 Simple Living, High Thinking | 🎯 Dream Big'},
-{c:'attitude',t:'✨ Creating my own sunshine | 📸 Capturing moments | 🤍 Gratitude always'},
-{c:'attitude',t:'🦁 Loyal to my goals | 🚀 Self-made mindset | 💯 No fake vibes'},
-{c:'attitude',t:'🌙 Silent observer | 📖 Writing my own story | ☕ Chai & Peace'},
-{c:'attitude',t:'💎 Limited Edition | 🔥 Born to express, not to impress'},
-{c:'attitude',t:'🦋 Be your own kind of beautiful | 🌸 Spreading positivity'},
-{c:'attitude',t:'⚡ Work in silence, let success make the noise | 🏆 Hustle'},
-{c:'attitude',t:'🎧 Music lover | 🌍 Explorer | ✨ Living life on my own terms'},
-{c:'islamic',t:'Allah par bharosa rakho, wo behtareen faisla karne wala hai. 🤲✨'},
-{c:'islamic',t:'Beshaq har mushkil ke baad aasani hai. (Al-Quran) 🕌'},
-{c:'islamic',t:'Namaz sukoon-e-qalb hai, ise kabhi mat chhorna. 🤍'},
-{c:'islamic',t:'Jummah Mubarak! Allah aapki har jaiz dua qabool farmaye. 🌙'},
-{c:'islamic',t:'Sabr aur Shukr do aisi cheezen hain jo insan ko kabhi girne nahi detin. ✨'},
-{c:'islamic',t:'Astaghfirullah kehne se rizq aur sukoon ke darwaze khul jate hain. 📿'},
-{c:'tags',t:'#fyp #foryou #viral #trending #pakistan #tiktokpakistan #foryoupage #explore'},
-{c:'tags',t:'#islamicstatus #jummahmubarak #allah #quran #urdupoetry #islamicvideos #deen'},
-{c:'tags',t:'#attitudestatus #poetrylovers #sadstatus #whatsappstatus #lines #shayari #urdu'},
-{c:'tags',t:'#instagram #reels #instagood #love #fashion #style #photography #viralreels'},
-{c:'tags',t:'#cricket #babarazam #pakistancricket #psl #sports #trendingnow #viralpost'},
-{c:'tags',t:'#motivation #success #mindset #hustle #quotes #life #inspiration #goals'}
-];
-function filterCat(cat,btn){
-if(btn){document.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
-const l=document.getElementById("qList");l.innerHTML="";
-items.filter(x=>cat==='all'||x.c===cat).forEach((x,i)=>l.innerHTML+=<div class="row"><span id="it-${i}">${x.t}</span><button class="btn btn-sm" onclick="cp('it-${i}')">Copy</button></div>);
-}
-filterCat('all');
+ld();
+const fm=[t=>`★彡[ ${t} ]彡★`,t=>`꧁༒☬ ${t} ☬༒꧂`,t=>`『${t}』`,t=>`♛ ${t} ♛`,t=>`✨ ${t} ✨`,t=>`༺ ${t} ༻`,t=>`么 ${t} 么`];
+function gf(){const v=document.getElementById("ni").value||"Your Name";document.getElementById("fr").innerHTML=fm.map(x=>`<div class="row"><span>${x(v)}</span><button class="btn sm" onclick="cp('${x(v)}')">Copy</button></div>`).join("");}
+gf();
+const qs=["Waqt sab kuch badal deta hai, bas sabr rakhna parta hai. ✨","Khamoshi bhi aik zuban hai, bas samajhne wala chahiye. 🖤","Apni pehchan khud banao, bheed ka hissa to har koi banta hai. 👑","Allah par bharosa rakho, wo behtareen faisla karne wala hai. 🤲","Beshaq har mushkil ke baad aasani hai. 🕌","👑 Apni marzi ka malik | 🖤 Simple Living, High Thinking","#fyp #foryou #viral #trending #pakistan #tiktokpakistan","#attitudestatus #poetrylovers #sadstatus #whatsappstatus #shayari"];
+document.getElementById("ql").innerHTML=qs.map(x=>`<div class="row"><span>${x}</span><button class="btn sm" onclick="cp('${x}')">Copy</button></div>`).join("");
+</script>
+</body>
+</html>
